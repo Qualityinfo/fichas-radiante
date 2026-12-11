@@ -21,7 +21,9 @@ import {
   BookOpen,
   Info,
   HelpCircle,
-  Coins
+  Coins,
+  Search,
+  X
 } from 'lucide-react';
 
 interface CharacterWizardProps {
@@ -31,9 +33,9 @@ interface CharacterWizardProps {
 }
 
 const DEFAULT_AVATARS = [
-  { label: 'Cavaleiro com Ferrão', url: '/src/assets/images/hk_character_knight_portrait_1790186562760.jpg' },
-  { label: 'Tecelã de Seda', url: '/src/assets/images/hk_character_weaver_portrait_1790186571874.jpg' },
-  { label: 'Xamã do Abismo', url: '/src/assets/images/hk_character_shaman_portrait_1790186581900.jpg' },
+  { label: 'Cavaleiro com Ferrão', url: '/images/kaelen-portrait.jpg' },
+  { label: 'Tecelã de Seda', url: '/images/vesper-portrait.jpg' },
+  { label: 'Xamã do Abismo', url: '/images/noxus-portrait.jpg' },
 ];
 
 export const CharacterWizard: React.FC<CharacterWizardProps> = ({
@@ -42,6 +44,9 @@ export const CharacterWizard: React.FC<CharacterWizardProps> = ({
   onCancel,
 }) => {
   const [step, setStep] = useState<number>(1);
+  const [raceSearch, setRaceSearch] = useState('');
+  const [originSearch, setOriginSearch] = useState('');
+  const [abilitySearch, setAbilitySearch] = useState('');
 
   // Form State
   const [nome, setNome] = useState(initialCharacter?.nome || '');
@@ -291,30 +296,40 @@ export const CharacterWizard: React.FC<CharacterWizardProps> = ({
       </div>
 
       {/* Stepper Navigation bar (7 steps) */}
-      <div className="grid grid-cols-7 gap-1 bg-neutral-950 p-1.5 rounded-xl border border-neutral-800 text-center">
-        {[
-          { num: 1, label: 'Identidade' },
-          { num: 2, label: 'Raça' },
-          { num: 3, label: 'Origem' },
-          { num: 4, label: 'Classe' },
-          { num: 5, label: 'Devoção' },
-          { num: 6, label: 'Atributos' },
-          { num: 7, label: 'Perícias' },
-        ].map((s) => (
-          <button
-            key={s.num}
-            type="button"
-            onClick={() => setStep(s.num)}
-            className={`py-2 px-1 rounded-lg text-xs font-semibold transition-all cursor-pointer truncate ${
-              step === s.num
-                ? 'bg-cyan-500 text-neutral-950 shadow-md font-bold'
-                : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900'
-            }`}
-          >
-            <span className="hidden sm:inline">{s.num}. </span>
-            {s.label}
-          </button>
-        ))}
+      <div className="space-y-2">
+        <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800/80">
+          <div
+            className="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all duration-300 rounded-full"
+            style={{ width: `${(step / 7) * 100}%` }}
+          />
+        </div>
+        <div className="grid grid-cols-7 gap-1 bg-[#0a1020]/90 p-1.5 rounded-2xl border border-slate-800/80 text-center shadow-md">
+          {[
+            { num: 1, label: 'Identidade' },
+            { num: 2, label: 'Raça' },
+            { num: 3, label: 'Origem' },
+            { num: 4, label: 'Classe' },
+            { num: 5, label: 'Devoção' },
+            { num: 6, label: 'Atributos' },
+            { num: 7, label: 'Perícias' },
+          ].map((s) => (
+            <button
+              key={s.num}
+              type="button"
+              onClick={() => setStep(s.num)}
+              className={`py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold transition-all cursor-pointer truncate ${
+                step === s.num
+                  ? 'bg-gradient-to-r from-sky-300 to-cyan-400 text-slate-950 shadow-md font-bold'
+                  : s.num < step
+                  ? 'text-sky-300/90 bg-sky-950/35 hover:bg-sky-950/60'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+              }`}
+            >
+              <span className="hidden sm:inline">{s.num}. </span>
+              {s.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* STEP 1: CONCEITO, NÍVEL E IDENTIDADE */}
@@ -415,17 +430,38 @@ export const CharacterWizard: React.FC<CharacterWizardProps> = ({
 
       {/* STEP 2: RAÇA */}
       {step === 2 && (
-        <div className="space-y-4 p-6 rounded-xl border border-neutral-800 bg-neutral-900/50">
-          <div className="flex items-center justify-between">
-            <h2 className="font-cinzel text-lg font-bold text-neutral-200 flex items-center gap-2">
-              <Shield className="w-4 h-4 text-cyan-400" />
+        <div className="space-y-4 p-5 sm:p-6 rounded-2xl hk-panel">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 className="font-cinzel text-lg font-bold text-slate-100 flex items-center gap-2">
+              <Shield className="w-4 h-4 text-sky-400" />
               2. Raça e Biologia dos Ermos
             </h2>
-            <span className="text-xs text-neutral-400 font-mono">17 Raças Oficiais</span>
+            <div className="relative w-full sm:w-64">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+              <input
+                type="text"
+                placeholder="Buscar raça ou foco..."
+                value={raceSearch}
+                onChange={(e) => setRaceSearch(e.target.value)}
+                className="w-full bg-[#070b15] border border-slate-800 text-slate-100 pl-8 pr-8 py-1.5 rounded-xl text-xs placeholder:text-slate-500 focus:outline-none focus:border-sky-400/60"
+              />
+              {raceSearch && (
+                <button
+                  type="button"
+                  onClick={() => setRaceSearch('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[460px] overflow-y-auto pr-1">
-            {SYSTEM_RACES.map((r) => {
+            {SYSTEM_RACES.filter((r) => {
+              const s = raceSearch.toLowerCase();
+              return !s || r.nome.toLowerCase().includes(s) || r.foco.toLowerCase().includes(s) || r.descricao.toLowerCase().includes(s);
+            }).map((r) => {
               const selected = r.id === racaId;
               return (
                 <div
@@ -469,17 +505,43 @@ export const CharacterWizard: React.FC<CharacterWizardProps> = ({
 
       {/* STEP 3: ORIGEM */}
       {step === 3 && (
-        <div className="space-y-4 p-6 rounded-xl border border-neutral-800 bg-neutral-900/50">
-          <div className="flex items-center justify-between">
-            <h2 className="font-cinzel text-lg font-bold text-neutral-200 flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-cyan-400" />
+        <div className="space-y-4 p-5 sm:p-6 rounded-2xl hk-panel">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 className="font-cinzel text-lg font-bold text-slate-100 flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-sky-400" />
               3. Origem e Passado em Hallownest
             </h2>
-            <span className="text-xs text-neutral-400 font-mono">18 Origens Oficiais</span>
+            <div className="relative w-full sm:w-64">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+              <input
+                type="text"
+                placeholder="Buscar origem ou buff..."
+                value={originSearch}
+                onChange={(e) => setOriginSearch(e.target.value)}
+                className="w-full bg-[#070b15] border border-slate-800 text-slate-100 pl-8 pr-8 py-1.5 rounded-xl text-xs placeholder:text-slate-500 focus:outline-none focus:border-sky-400/60"
+              />
+              {originSearch && (
+                <button
+                  type="button"
+                  onClick={() => setOriginSearch('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[460px] overflow-y-auto pr-1">
-            {SYSTEM_ORIGINS.map((o) => {
+            {SYSTEM_ORIGINS.filter((o) => {
+              const s = originSearch.toLowerCase();
+              return (
+                !s ||
+                o.nome.toLowerCase().includes(s) ||
+                o.descricao.toLowerCase().includes(s) ||
+                o.buffs.some((b) => b.nome.toLowerCase().includes(s))
+              );
+            }).map((o) => {
               const selected = o.id === origemId;
               return (
                 <div
@@ -566,12 +628,12 @@ export const CharacterWizard: React.FC<CharacterWizardProps> = ({
 
           {/* Class Abilities Selector according to Level */}
           <div className="space-y-3 pt-2">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-xs text-neutral-200">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-semibold text-xs text-slate-200">
                   Habilidades Aprendidas para o Nível {nivel}:
                 </span>
-                <span className={`px-2 py-0.5 rounded text-xs font-mono font-bold ${
+                <span className={`px-2 py-0.5 rounded-md text-xs font-mono font-bold ${
                   selectedClassAbilitiesIds.length === maxClassAbilities
                     ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                     : 'bg-amber-950 text-amber-300 border border-amber-800'
@@ -579,10 +641,33 @@ export const CharacterWizard: React.FC<CharacterWizardProps> = ({
                   {selectedClassAbilitiesIds.length} / {maxClassAbilities} Selecionadas
                 </span>
               </div>
+
+              <div className="relative w-full sm:w-56">
+                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                <input
+                  type="text"
+                  placeholder="Filtrar habilidades..."
+                  value={abilitySearch}
+                  onChange={(e) => setAbilitySearch(e.target.value)}
+                  className="w-full bg-[#070b15] border border-slate-800 text-slate-100 pl-8 pr-7 py-1.5 rounded-xl text-xs placeholder:text-slate-500 focus:outline-none focus:border-sky-400/60"
+                />
+                {abilitySearch && (
+                  <button
+                    type="button"
+                    onClick={() => setAbilitySearch('')}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[380px] overflow-y-auto pr-1">
-              {selectedClass.habilidades.map((hab) => {
+              {selectedClass.habilidades.filter((hab) => {
+                const s = abilitySearch.toLowerCase();
+                return !s || hab.nome.toLowerCase().includes(s) || hab.descricao.toLowerCase().includes(s) || hab.tipoAcao.toLowerCase().includes(s);
+              }).map((hab) => {
                 const isSelected = selectedClassAbilitiesIds.includes(hab.id);
                 // Circle lock for Xamã
                 let isLocked = false;

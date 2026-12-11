@@ -1,1 +1,110 @@
 @import "tailwindcss";
+
+@theme {
+  --font-cinzel: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-abyss-950: #060911;
+  --color-abyss-900: #0b1120;
+  --color-abyss-850: #10182b;
+  --color-abyss-800: #162038;
+  --color-abyss-700: #22304f;
+  --color-soul-100: #e6f7ff;
+  --color-soul-300: #7dd3fc;
+  --color-soul-400: #38bdf8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #060911;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.11), transparent 65%),
+      radial-gradient(ellipse 50% 40% at 90% 10%, rgba(245, 158, 11, 0.05), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 10% 95%, rgba(99, 102, 241, 0.06), transparent 65%);
+    background-attachment: fixed;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+  }
+
+  /* Custom sleek Hallownest scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(56, 189, 248, 0.25) rgba(6, 9, 17, 0.6);
+  }
+
+  *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: rgba(6, 9, 17, 0.55);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.35);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(56, 189, 248, 0.5);
+  }
+
+  /* Accessible focus ring */
+  :focus-visible {
+    outline: 2px solid rgba(56, 189, 248, 0.65);
+    outline-offset: 2px;
+  }
+}
+
+/* Reusable Hallownest atmospheric surfaces */
+.hk-panel {
+  background: linear-gradient(180deg, rgba(16, 24, 43, 0.86) 0%, rgba(11, 17, 32, 0.92) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.hk-card {
+  background: linear-gradient(180deg, rgba(16, 24, 43, 0.78) 0%, rgba(9, 14, 26, 0.9) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hk-card:hover {
+  border-color: rgba(56, 189, 248, 0.32);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.7), 0 0 22px -10px rgba(56, 189, 248, 0.22);
+}
+
+.hk-glass {
+  background: rgba(6, 9, 17, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.hk-soul-glow {
+  box-shadow: 0 0 24px -6px rgba(56, 189, 248, 0.45);
+}
+
+.hk-geo-glow {
+  box-shadow: 0 0 20px -6px rgba(245, 158, 11, 0.35);
+}
+
+.hk-text-soul {
+  text-shadow: 0 0 18px rgba(125, 211, 252, 0.28);
+}
+
+/* Hide scrollbars cleanly where horizontal pill bars are used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

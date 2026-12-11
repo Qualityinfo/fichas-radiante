@@ -36,6 +36,7 @@ import {
   Heart,
   Flame,
   AlertTriangle,
+  X,
 } from 'lucide-react';
 import { AttributeKey } from '../types/rpg';
 import { SYSTEM_DEITIES } from '../data/devotions';
@@ -73,22 +74,22 @@ export const CompendiumView: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       {/* Top Header */}
-      <div className="border-b border-neutral-800 pb-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="hk-panel rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-400 uppercase tracking-wider">
             <BookOpen className="w-3.5 h-3.5" />
             <span>Compêndio de Regras de Hallownest & Pharloom</span>
           </div>
-          <h1 className="font-cinzel text-3xl font-bold text-neutral-100 mt-1">
+          <h1 className="font-cinzel text-2xl sm:text-3xl font-bold text-slate-100 mt-1 hk-text-soul">
             Enciclopédia do Sistema
           </h1>
-          <p className="text-neutral-400 text-sm mt-1">
+          <p className="text-slate-400 text-sm mt-1">
             Consulte todas as 17 Raças, 18 Origens, 10 Classes e mais de 240 habilidades e magias oficiais.
           </p>
         </div>
 
         {/* Section Navigation */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-neutral-900 rounded-lg border border-neutral-800 text-xs">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1.5 bg-[#070b15]/90 rounded-2xl border border-slate-800/80 text-xs">
           <button
             onClick={() => setActiveSection('classes')}
             className={`px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
@@ -619,14 +620,24 @@ export const CompendiumView: React.FC = () => {
       {activeSection === 'racas' && (
         <div className="space-y-6">
           <div className="relative">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
               type="text"
-              placeholder="Filtrar raça por nome ou característica..."
+              placeholder="Filtrar raça por nome, foco ou característica..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-neutral-900 border border-neutral-800 text-neutral-200 pl-9 pr-4 py-2.5 rounded-lg text-sm placeholder:text-neutral-500 focus:outline-none focus:border-cyan-500"
+              className="w-full bg-[#0c1324]/90 border border-slate-800 text-slate-100 pl-10 pr-9 py-2.5 rounded-xl text-sm placeholder:text-slate-500 focus:outline-none focus:border-sky-400/60"
             />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200 cursor-pointer"
+                aria-label="Limpar busca"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -719,8 +730,38 @@ export const CompendiumView: React.FC = () => {
       {/* SECTION: ORIGENS */}
       {activeSection === 'origens' && (
         <div className="space-y-6">
+          <div className="relative">
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+            <input
+              type="text"
+              placeholder="Filtrar origem por nome, criador, buff ou descrição..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full bg-[#0c1324]/90 border border-slate-800 text-slate-100 pl-10 pr-9 py-2.5 rounded-xl text-sm placeholder:text-slate-500 focus:outline-none focus:border-sky-400/60"
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200 cursor-pointer"
+                aria-label="Limpar busca"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {SYSTEM_ORIGINS.map((origem) => (
+            {SYSTEM_ORIGINS.filter((o) => {
+              const s = searchTerm.toLowerCase();
+              return (
+                !s ||
+                o.nome.toLowerCase().includes(s) ||
+                o.descricao.toLowerCase().includes(s) ||
+                (o.criador && o.criador.toLowerCase().includes(s)) ||
+                o.buffs.some((b) => b.nome.toLowerCase().includes(s))
+              );
+            }).map((origem) => (
               <div
                 key={origem.id}
                 className="p-5 rounded-xl border border-neutral-800 bg-neutral-900/50 space-y-4 hover:border-neutral-700 transition-colors"

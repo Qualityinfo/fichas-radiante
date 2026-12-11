@@ -4,6 +4,24 @@ import { PREBUILT_CHARACTERS } from '../data/prebuiltCharacters';
 const STORAGE_KEY = 'fichas_hallownest_characters_v1';
 const ACTIVE_CHAR_KEY = 'fichas_hallownest_active_id';
 
+const LEGACY_AVATAR_MAP: Record<string, string> = {
+  '/src/assets/images/hk_character_knight_portrait_1790186562760.jpg': '/images/kaelen-portrait.jpg',
+  '/src/assets/images/hk_character_weaver_portrait_1790186571874.jpg': '/images/vesper-portrait.jpg',
+  '/src/assets/images/hk_character_shaman_portrait_1790186581900.jpg': '/images/noxus-portrait.jpg',
+};
+
+function migrateAvatarUrls(characters: Character[]): { list: Character[]; changed: boolean } {
+  let changed = false;
+  const list = characters.map((char) => {
+    if (char.avatarUrl && LEGACY_AVATAR_MAP[char.avatarUrl]) {
+      changed = true;
+      return { ...char, avatarUrl: LEGACY_AVATAR_MAP[char.avatarUrl] };
+    }
+    return char;
+  });
+  return { list, changed };
+}
+
 export function getStoredCharacters(): Character[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -17,7 +35,11 @@ export function getStoredCharacters(): Character[] {
       saveStoredCharacters(PREBUILT_CHARACTERS);
       return PREBUILT_CHARACTERS;
     }
-    return parsed;
+    const { list, changed } = migrateAvatarUrls(parsed);
+    if (changed) {
+      saveStoredCharacters(list);
+    }
+    return list;
   } catch {
     return PREBUILT_CHARACTERS;
   }

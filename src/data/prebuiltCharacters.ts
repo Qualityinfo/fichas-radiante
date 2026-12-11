@@ -9,7 +9,7 @@ export const PREBUILT_CHARACTERS: Character[] = [
     origemId: 'receptaculo-rei-palido',
     classeId: 'cavaleiro',
     nivel: 3,
-    avatarUrl: '/src/assets/images/hk_character_knight_portrait_1790186562760.jpg',
+    avatarUrl: '/images/kaelen-portrait.jpg',
     conceito: 'Cavaleiro solene devoto aos decretos do Wyrm Pálido, empunhando um ferrão purificado e chifres de carapaça fossilizada.',
     atributosBase: {
       forca: 3,
@@ -100,7 +100,7 @@ export const PREBUILT_CHARACTERS: Character[] = [
     origemId: 'pacador-tecela',
     classeId: 'musico',
     nivel: 4,
-    avatarUrl: '/src/assets/images/hk_character_weaver_portrait_1790186571874.jpg',
+    avatarUrl: '/images/vesper-portrait.jpg',
     conceito: 'Tecelã erudita e musicista que usa fios de seda de alta tensão como instrumento e remédio para apaziguar o reino.',
     atributosBase: {
       forca: 0,
@@ -191,7 +191,7 @@ export const PREBUILT_CHARACTERS: Character[] = [
     origemId: 'receptaculo-shade-lord',
     classeId: 'xama',
     nivel: 5,
-    avatarUrl: '/src/assets/images/hk_character_shaman_portrait_1790186581900.jpg',
+    avatarUrl: '/images/noxus-portrait.jpg',
     conceito: 'Xamã ancestral que unificou sua concha ritualística com a essência impenetrável do Vazio primordial.',
     atributosBase: {
       forca: 0,
