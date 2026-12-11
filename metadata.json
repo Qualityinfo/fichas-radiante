@@ -1,0 +1,6 @@
+{
+  "name": "Fichas de Hallownest - RPG Hollow Knight & Silksong",
+  "description": "Plataforma digital completa de fichas, criação de personagens e compêndio de regras para o RPG de Hollow Knight e Silksong, inspirado em Fichas de Nimb.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
